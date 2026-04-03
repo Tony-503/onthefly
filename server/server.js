@@ -2,6 +2,7 @@ import 'dotenv/config';
 import express from 'express'
 import cors from 'cors'
 import tripRoutes from './routes/trips.js'
+import activityRoutes from './routes/activities.js'
 
 const app = express()
 
@@ -13,6 +14,7 @@ app.get('/', (req, res) => {
 })
 
 app.use('/trips', tripRoutes)
+app.use('/activities', activityRoutes)
 
 const PORT = process.env.PORT || 3001
 
