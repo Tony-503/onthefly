@@ -3,6 +3,8 @@ import express from 'express'
 import cors from 'cors'
 import tripRoutes from './routes/trips.js'
 import activityRoutes from './routes/activities.js'
+import destinationsRoutes from './routes/destinations.js';
+import tripDestinationsRoutes from './routes/trip_destinations.js';
 
 const app = express()
 
@@ -13,8 +15,11 @@ app.get('/', (req, res) => {
     res.status(200).send('<h1 style="text-align: center; margin-top: 50px;">✈️ OnTheFly API</h1>')
 })
 
-app.use('/trips', tripRoutes)
-app.use('/activities', activityRoutes)
+
+app.use('/trips', tripRoutes);
+app.use('/activities', activityRoutes);
+app.use('/destinations', destinationsRoutes);
+app.use('/trip-destinations', tripDestinationsRoutes);
 
 const PORT = process.env.PORT || 3001
 
